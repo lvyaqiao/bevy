@@ -1738,6 +1738,9 @@ impl Image {
                     });
                 }
                 let mut layer_stride = width as usize * height as usize;
+
+                // In layer-major 2D array textures, each layer contains its entire
+                // mip chain before the next layer begins.
                 if coords.z > 0
                     && self.texture_descriptor.dimension == TextureDimension::D2
                     && self.data_order == TextureDataOrder::LayerMajor
